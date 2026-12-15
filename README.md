@@ -6,23 +6,21 @@ Live: https://maxramsahoye.github.io/paralleltimelines.ai/
 
 A multi-timeline map of AI safety and governance interventions. Instead of planning for a single median date, the site splits the future into five illustrative timelines (Sprint, Rush, Stride, Long Haul, Plateau) and scores 24 interventions in each. It then shows which are robust, which are short or long bets, and which must start now because of their lead times.
 
-## Features
+## Versions
 
-- **Scroll-driven timeline visual.** A halftone arrival-density field with five capability curves. The world you are reading about is highlighted, along with which interventions are still in time for it.
-- **Credence sliders and presets.** Every ranking on the page is recalculated from your weights.
-- **The Map.** An intervention × timeline matrix with filters, sorting and expandable reasoning.
-- **Robustness plane.** Value in short worlds against value in long worlds, with four kinds of intervention.
-- **Lead-time chart.** When each intervention would pay off if started now, against each world's deadline.
-- **Postures.** Compares All-in-Sprint, Bet-the-Median, Long-Game and Parallel portfolios under your credences.
-- **Signposts.** Click one to apply its update to your credences.
+- **v2 (homepage, `/`)**: a single full-screen page built around a horizontal timeline. Five parallel lanes (Sprint → Plateau) share one year axis. Each lane ends at its own deadline, the year AI R&D is automated, and lane height is your credence. Drag the **start line** (or press ▶) and every intervention pays off at start + lead time. Where its maturity column falls after a world's deadline, its dots go hollow. The dock below shows the cost of waiting, the interventions grouped by robustness class, and a detail card. Credences and start year are saved in the URL, so views can be shared.
+- **v1 (`/v1/`)**: the long-form scrolling site with the full argument (Median Trap, Five Worlds, the Map, robustness plane, lead times, postures, signposts, principles). Git tag `v1`.
 
 ## Structure
 
 ```
-index.html          page and narrative
-assets/data.js      timelines, interventions, scores, signposts (edit this to re-score)
-assets/app.js       interactivity (no dependencies, no build step)
-assets/style.css    Tufte-paper typographic system
+index.html          v2 page
+assets/v2.css       v2 styles
+assets/v2.js        v2 interactivity (no dependencies, no build step)
+v1/index.html       v1 page
+assets/style.css    v1 styles
+assets/app.js       v1 interactivity
+assets/data.js      shared: timelines, interventions, scores, signposts (edit this to re-score)
 assets/fonts/       ET Book (MIT) and IBM Plex Mono (OFL), self-hosted
 ```
 
