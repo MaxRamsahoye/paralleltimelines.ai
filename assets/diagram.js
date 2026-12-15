@@ -1,4 +1,4 @@
-/* Parallel Timelines v2: single-screen horizontal map. No dependencies. */
+/* Parallel Timelines diagram: single-screen horizontal map. No dependencies. */
 (function () {
   "use strict";
 
