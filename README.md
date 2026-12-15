@@ -36,7 +36,7 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-It is a static site. `.github/workflows/pages.yml` deploys it to GitHub Pages on every push to `main`. In the repository settings, set Pages → Source to "GitHub Actions". Any static host (Netlify, Vercel, Cloudflare Pages) also works with no build step.
+It is a static site with no build step. GitHub Pages publishes it straight from the `main` branch (Settings → Pages → Deploy from a branch), so every push to `main` goes live.
 
 ## Contributing
 
