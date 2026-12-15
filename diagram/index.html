@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Timelines: Five Worlds, One Start Line</title>
+<meta name="description" content="Five possible AI timelines side by side. Drag the start line to see which AI safety and governance interventions still arrive in time in each world.">
+<meta property="og:title" content="Parallel Timelines">
+<meta property="og:description" content="A multi-timeline map of AI safety and governance interventions.">
+<meta name="theme-color" content="#fffff8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/diagram.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <div class="brand">
+      <p class="kicker">Parallel Timelines <span class="ver">Diagram</span></p>
+      <h1>Five worlds, one start line</h1>
+      <p class="lede">Five possible AI timelines run side by side. <b>Drag the start line</b> to see which safety and governance interventions still arrive in time in each world.</p>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl">Credences</span>
+        <span id="presets" class="presets"></span>
+      </div>
+      <div class="ctl-row">
+        <span class="lbl">Signpost</span>
+        <select id="signSel" aria-label="Apply a signpost to your credences">
+          <option value="">Apply what you observe…</option>
+        </select>
+        <button class="btn" id="playBtn" aria-label="Animate the start line from now to 2040">▶ Wait and watch</button>
+      </div>
+      <nav class="links">
+        <a href="../">Read the article</a>
+        <button class="linkish" id="aboutBtn">About &amp; method</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Horizontal timeline of five parallel worlds">
+    <div class="lanes-l" id="laneLabels"></div>
+    <div class="plot" id="plot">
+      <svg id="tl" role="img" aria-label="Timeline: five lanes from now to 2046, with the deadline in each world and intervention maturity columns"></svg>
+    </div>
+    <div class="lanes-r" id="laneReadouts"></div>
+  </section>
+
+  <section class="dock">
+    <div class="panel cost">
+      <div class="ph">Cost of waiting</div>
+      <div class="big"><span id="achNum">—</span><small id="achSub">of portfolio value still reachable</small></div>
+      <svg id="costChart" viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="Reachable value by start year"></svg>
+      <p class="note" id="costNote"></p>
+    </div>
+
+    <div class="panel ivs">
+      <div class="ph">Interventions <span class="hint">hover to trace · click to pin · pips = in time per world</span></div>
+      <div id="chipRows"></div>
+    </div>
+
+    <div class="panel detail" id="detail" aria-live="polite"></div>
+  </section>
+
+</div>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<div class="modal" id="about" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="x" id="aboutClose" aria-label="Close">×</button>
+    <h2 id="aboutTitle">About Parallel Timelines</h2>
+    <p><strong>Parallel Timelines</strong> aims to change how the AI safety and governance community relates to timelines strategically. The aim is to move from arguing over one date to acting well across a distribution of them.</p>
+    <p><strong>How to read the map.</strong> Each horizontal lane is one possible world. It ends at the point where AI research is automated, after which events outpace human institutions (the red halftone). A lane's height shows your credence in that world. Everything you start sits on the <em>start line</em>. An intervention pays off once its lead time has passed, so interventions with the same lead time form a vertical <em>maturity column</em>. Where a column falls before a lane's deadline, its dots are solid: in time. Where it falls after, they are hollow: too late in that world. Dot size shows how valuable the intervention is in that world.</p>
+    <p><strong>Method.</strong> Each intervention has a 0–3 value score in each world and an estimated lead time. A lane's <em>reachable value</em> is the share of its total value from interventions that mature before its deadline. The headline number is the credence-weighted average across worlds. Robustness classes use the worst-case score and the balance between short and long worlds. The scores are illustrative judgements, not forecasts. All of them live in <code>assets/data.js</code>, and <a href="https://github.com/MaxRamsahoye/paralleltimelines.ai">pull requests</a> are welcome.</p>
+    <p><strong>A simplification.</strong> The model assumes everything starts at once and pays off in a single step. In reality much of this work is already under way and pays off gradually. Read the start line as <em>when serious effort begins</em>.</p>
+    <p class="fine">For the full argument, read <a href="../">the article</a>. Design inspired by the scenario sites AI 2027 and AI 2040. Independent and not affiliated with their authors.</p>
+  </div>
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/diagram.js"></script>
+</body>
+</html>
