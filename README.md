@@ -2,26 +2,28 @@
 
 Live: https://maxramsahoye.github.io/paralleltimelines.ai/
 
-**Parallel Timelines: changing how we strategically relate to AI timelines.** Current release: **v1** (git tag `v1`).
+**Parallel Timelines: changing how we strategically relate to AI timelines.** Current release: **v2**. v1 is kept at `/v1/`.
 
 A multi-timeline map of AI safety and governance interventions. Instead of planning for a single median date, the site splits the future into five illustrative timelines (Sprint, Rush, Stride, Long Haul, Plateau) and scores 24 interventions in each. It then shows which are robust, which are short or long bets, and which must start now because of their lead times.
 
 ## Pages
 
-- **Diagram (`/diagram/`)**: a single full-screen page built around a horizontal timeline. Five parallel lanes (Sprint → Plateau) share one year axis. Each lane ends at its own deadline, the year AI R&D is automated, and lane height is your credence. Drag the **start line** (or press ▶) and every intervention pays off at start + lead time. Where its maturity column falls after a world's deadline, its dots go hollow. The dock below shows the cost of waiting, the interventions grouped by robustness class, and a detail card. Credences and start year are saved in the URL, so views can be shared.
-- **Article (homepage, `/`)**: the long-form scrolling site with the full argument (Median Trap, Five Worlds, the Map, robustness plane, lead times, postures, signposts, principles).
+- **v2 (homepage, `/`)**: *How long until RSI?* An interactive timeline of AI safety and governance interventions. Drag the RSI marker (the point of recursive self-improvement, after which humans may lose control) and three things update: threat-model priorities (severity × chance it bites before RSI × how unprepared we would be), how those priorities shift as the window grows, and the ranked intervention timeline. In that timeline, bars show lead time, and anything that would land after RSI is hatched. ★ marks interventions that stay in the top six for every window from 2 to 15 years. The window is saved in the URL (`#w=6`).
+- **v1 (`/v1/`)**: the article (`/v1/`) and the five-world diagram (`/v1/diagram/`).
 
 ## Structure
 
 ```
-index.html            article page (homepage)
-assets/diagram.css    diagram styles
-assets/diagram.js     diagram interactivity (no dependencies, no build step)
-diagram/index.html    diagram page
-assets/article.css    article styles
-assets/article.js     article interactivity
-assets/data.js        shared: timelines, interventions, scores, signposts (edit this to re-score)
-assets/fonts/          ET Book (MIT) and IBM Plex Mono (OFL), self-hosted
+index.html              v2 page (homepage)
+assets/v2-data.js       v2 threat models, interventions and parameters (edit this to re-score)
+assets/v2.css           v2 styles
+assets/v2.js            v2 interactivity (no dependencies, no build step)
+v1/index.html           v1 article
+v1/diagram/index.html   v1 diagram
+assets/article.*        v1 article styles and script
+assets/diagram.*        v1 diagram styles and script
+assets/data.js          v1 data
+assets/fonts/           ET Book (MIT) and IBM Plex Mono (OFL), self-hosted
 ```
 
 ## Run locally
